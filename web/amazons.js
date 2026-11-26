@@ -83,7 +83,7 @@ export function render(container, { view, myUserId, onAction }) {
     const value = view.board?.[index] ?? null;
     const cell = el(
       'button',
-      `amazons-cell${(Math.floor(index / view.size) + index) % 2 ? ' dark' : ''}${value ? ` has-${value}` : ''}${selected === index ? ' selected' : ''}${moveTargets.has(index) ? ' move-target' : ''}${shotTargets.has(index) ? ' shot-target' : ''}${view.lastMove?.to === index || view.lastMove?.arrow === index ? ' last' : ''}`,
+      `amazons-cell${(Math.floor(index / view.size) + (index % view.size)) % 2 ? ' dark' : ''}${value ? ` has-${value}` : ''}${selected === index ? ' selected' : ''}${moveTargets.has(index) ? ' move-target' : ''}${shotTargets.has(index) ? ' shot-target' : ''}${view.lastMove?.to === index || view.lastMove?.arrow === index ? ' last' : ''}`,
     );
     cell.type = 'button';
     cell.setAttribute('role', 'gridcell');
